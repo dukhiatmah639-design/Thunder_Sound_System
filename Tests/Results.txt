@@ -1,0 +1,117 @@
+Synthetic native tests, Linux x64. Windows binaries were inspected, not executed.
+
+Neutral crossover: 8000 Hz, max sampled error 0.0000004 dB
+Neutral crossover: 24000 Hz, max sampled error 0.0000002 dB
+Neutral crossover: 44100 Hz, max sampled error 0.0000003 dB
+Neutral crossover: 48000 Hz, max sampled error 0.0000003 dB
+Neutral crossover: 88200 Hz, max sampled error 0.0000002 dB
+Neutral crossover: 96000 Hz, max sampled error 0.0000001 dB
+Neutral crossover: 192000 Hz, max sampled error 0.0000002 dB
+Neutral crossover: 384000 Hz, max sampled error 0.0000001 dB
+48 mode/rate pairs passed: sample ceiling, silence, nonfinite input, reset, mono, side, in-place and variable blocks.
+Steady 1 kHz sine at -20 dBFS peak, 48 kHz. RMS change in dB. Pure side = inverted right channel.
+Game: mono +5.22, pure side +5.77
+Movie: mono +8.35, pure side +7.90
+Music: mono +5.00, pure side +5.00
+Voice: mono +3.41, pure side -1.56
+Auto: mono +9.29, pure side +7.84
+IEM: mono +6.78, pure side +6.64
+PASS
+Thunder Game: host callbacks match direct output at 44.1, 48 and 96 kHz.
+Thunder Movie: host callbacks match direct output at 44.1, 48 and 96 kHz.
+Thunder Music: host callbacks match direct output at 44.1, 48 and 96 kHz.
+Thunder Voice: host callbacks match direct output at 44.1, 48 and 96 kHz.
+Thunder Auto: host callbacks match direct output at 44.1, 48 and 96 kHz.
+Thunder IEM: host callbacks match direct output at 44.1, 48 and 96 kHz.
+36 offline conversion cases passed, including non-overwrite and truncated input checks.
+Spatial stage: 7 rates, binaural delay, reflection taps, channel symmetry and mono centering, overload and gain recovery passed.
+mode 7, 1000 Hz, input peak 0.04: RMS change +8.60 dB, peak 0.1077, residual 0.0000%
+mode 7, 1000 Hz, input peak 0.98: RMS change -1.13 dB, peak 0.8600, residual 0.0088%
+mode 7,  165 Hz, input peak 0.04: RMS change +10.54 dB, peak 0.1346, residual 0.0024%
+mode 7,  165 Hz, input peak 0.25: RMS change +0.78 dB, peak 0.3107, residual 0.0030%
+mode 7, 1000 Hz, input peak 0.20: RMS change +2.33 dB, peak 0.2897, residual 0.0088%
+mode 7,   30 Hz, input peak 0.04: RMS change -12.01 dB, peak 0.0100, residual 0.0034%
+mode 8, 1000 Hz, input peak 0.04: RMS change +5.82 dB, peak 0.0782, residual 0.0000%
+mode 8, 1000 Hz, input peak 0.98: RMS change -1.24 dB, peak 0.8500, residual 0.0070%
+mode 8,   78 Hz, input peak 0.04: RMS change +7.86 dB, peak 0.0989, residual 0.0010%
+mode 8,   78 Hz, input peak 0.25: RMS change +0.67 dB, peak 0.2915, residual 0.0011%
+mode 8, 1000 Hz, input peak 0.20: RMS change +1.34 dB, peak 0.2632, residual 0.0073%
+PASS. 16 mode/rate stress cases. Measurements before app EQ or virtual processing.
+Dynamic Speakers: host callbacks match direct output at 44.1, 48 and 96 kHz.
+Dynamic Earphones: host callbacks match direct output at 44.1, 48 and 96 kHz.
+Dynamic Gentle: host callbacks match direct output at 44.1, 48 and 96 kHz.
+mode 7, 1000 Hz, input peak 0.04: RMS change +8.60 dB, peak 0.1077, residual 0.0000%
+mode 7, 1000 Hz, input peak 0.98: RMS change -1.13 dB, peak 0.8600, residual 0.0088%
+mode 7,  165 Hz, input peak 0.04: RMS change +10.54 dB, peak 0.1346, residual 0.0024%
+mode 7,  165 Hz, input peak 0.25: RMS change +0.78 dB, peak 0.3107, residual 0.0030%
+mode 7, 1000 Hz, input peak 0.20: RMS change +2.33 dB, peak 0.2897, residual 0.0088%
+mode 7,   30 Hz, input peak 0.04: RMS change -12.01 dB, peak 0.0100, residual 0.0034%
+mode 8, 1000 Hz, input peak 0.04: RMS change +1.45 dB, peak 0.0473, residual 0.0000%
+mode 8, 1000 Hz, input peak 0.98: RMS change -2.32 dB, peak 0.7500, residual 0.0103%
+mode 8,   92 Hz, input peak 0.04: RMS change +2.87 dB, peak 0.0556, residual 0.0000%
+mode 8,   92 Hz, input peak 0.25: RMS change +0.32 dB, peak 0.2798, residual 0.0005%
+mode 8, 1000 Hz, input peak 0.20: RMS change +0.02 dB, peak 0.2075, residual 0.0057%
+PASS. 16 mode/rate stress cases. Measurements before app EQ or virtual processing.
+
+=== RUN   TestOneMinute
+    analysis_test.go:29: Bass-heavy {[-2 -1 0 2 1 1 0 26 2] Bass-heavy 60}
+    analysis_test.go:29: Voice-led {[-1 0 0 -2 1 0 0 26 2] Voice-led 60}
+    analysis_test.go:29: Wide stereo {[-1 0 1 -2 0 0 0 26 2] Wide stereo 60}
+    analysis_test.go:29: Treble-heavy {[-1 0 1 1 0 -3 0 26 2] Treble-heavy 60}
+--- PASS: TestOneMinute (0.87s)
+=== RUN   TestMixFormats
+--- PASS: TestMixFormats (0.00s)
+=== RUN   TestUpgradeWithVirtual
+--- PASS: TestUpgradeWithVirtual (0.02s)
+=== RUN   TestLegacyRouting23
+--- PASS: TestLegacyRouting23 (0.03s)
+=== RUN   TestHighRateNoFold
+--- PASS: TestHighRateNoFold (0.01s)
+=== RUN   TestPluginPlans
+--- PASS: TestPluginPlans (0.00s)
+=== RUN   TestAutoSafety
+--- PASS: TestAutoSafety (0.00s)
+=== RUN   TestRepairDownloadOrder
+--- PASS: TestRepairDownloadOrder (0.00s)
+=== RUN   TestXMLSpeaker
+--- PASS: TestXMLSpeaker (0.00s)
+=== RUN   TestIndependentOutputs
+--- PASS: TestIndependentOutputs (0.00s)
+=== RUN   TestSpatial
+--- PASS: TestSpatial (0.00s)
+=== RUN   TestLevel
+--- PASS: TestLevel (0.00s)
+=== RUN   TestShouldIncludeRenderEndpoint
+--- PASS: TestShouldIncludeRenderEndpoint (0.00s)
+=== RUN   TestSortAndDefaultSelection
+--- PASS: TestSortAndDefaultSelection (0.00s)
+=== RUN   TestEngineUpgrade
+--- PASS: TestEngineUpgrade (0.19s)
+=== RUN   TestEar
+--- PASS: TestEar (0.01s)
+=== RUN   TestLocateEQ
+=== RUN   TestLocateEQ/stale_registry
+=== RUN   TestLocateEQ/custom_path
+=== RUN   TestLocateEQ/partial
+=== RUN   TestLocateEQ/old_paths
+=== RUN   TestLocateEQ/infer_from_config
+--- PASS: TestLocateEQ (0.00s)
+    --- PASS: TestLocateEQ/stale_registry (0.00s)
+    --- PASS: TestLocateEQ/custom_path (0.00s)
+    --- PASS: TestLocateEQ/partial (0.00s)
+    --- PASS: TestLocateEQ/old_paths (0.00s)
+    --- PASS: TestLocateEQ/infer_from_config (0.00s)
+=== RUN   TestRepair
+--- PASS: TestRepair (0.00s)
+=== RUN   TestProfileWiring
+--- PASS: TestProfileWiring (0.00s)
+=== RUN   TestRoundTrip
+--- PASS: TestRoundTrip (0.00s)
+=== RUN   TestReject
+--- PASS: TestReject (0.00s)
+=== RUN   TestModeIndependentOfLevel
+--- PASS: TestModeIndependentOfLevel (0.00s)
+=== RUN   TestOldDynamic
+--- PASS: TestOldDynamic (0.00s)
+PASS
+ok  	wave	1.183s
