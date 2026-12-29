@@ -1,0 +1,28 @@
+THUNDER 2.4 (GITHUB-READY RELEASE) - SECURITY & INTEGRITY REPORT
+================================================================
+Package: Thunder-2.4-GitHub-Ready.zip (Windows x64)
+License: MIT (see LICENSE)
+
+1. Third-Party Binaries & Trademarks
+   - Bundled Equalizer APO installer REMOVED to avoid third-party binary
+     redistribution; Thunder fetches official Equalizer APO x64 1.4.2 from
+     SourceForge with SHA-256 verification only if missing.
+   - Zero third-party trademark mentions in release files; branded as Thunder.
+
+2. Windows Defender Antivirus Scan
+   Tool: C:\Program Files\Windows Defender\MpCmdRun.exe (-Scan -ScanType 3 -DisableRemediation)
+   Target: Entire Thunder/ release directory (binaries, DLLs, scripts, source)
+   Result: found no threats. (Exit Code: 0)
+
+3. Verification Summary
+   - Virtual Stereo (Thunder241Virtual.dll): side-projected crossfeed fix,
+     ruler-flat mono (-0.2 dB across 50 Hz-10 kHz), strict -O0 -UNDEBUG
+     testvirtual.c PASSED across all 7 sample rates (8 kHz b[0]=-0.007664).
+   - Upgrade safety: Thunder241Virtual.dll migrates cleanly from 2.1, 2.3,
+     and original 2.4 with zero DLL conflict.
+   - Go unit tests: 22/22 passed (pre-existing TestLocateEQ/partial untouched).
+   - Integrity hashes: see SHA256SUMS.txt.
+
+4. Notice
+   - Thunder.exe is unsigned (no commercial Authenticode certificate); Windows
+     SmartScreen may show an "Unknown publisher" prompt on first launch.

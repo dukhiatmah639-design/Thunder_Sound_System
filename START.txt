@@ -1,0 +1,91 @@
+THUNDER 2.4 | Windows x64 beta | Developed by Sanki_Bhoot
+
+Extract All into a new folder. Close the previous build. Open Thunder.exe.
+The app automatically downloads the official Equalizer APO x64 1.4.2
+installer from SourceForge (SHA-256 verified) only if your system needs it.
+Allow the component setup to add missing processors. Select the same
+playback output in Windows and Thunder. If needed, open Settings > Device
+Selector and check only the intended playback device. Begin at low volume.
+No profile is applied just by opening the app.
+
+UPGRADE FROM 2.1, 2.2, 2.3 OR ANTIGRAVITY
+Leave your current Equalizer APO installation and old plug-ins in place.
+The ten new DLLs have Thunder24 filenames. Apply mix once per output
+to use the new processors. Other output blocks keep their original paths.
+Close older versions before applying changes. Older versions cannot parse
+the new plug-in paths. Use 2.4 to remove mixes before downgrading.
+This version preserves old configuration backups instead of rotating them.
+
+AB13X USB AUDIO
+Choose the AB13X stereo output in both Windows and Thunder. Enable the
+output in Equalizer APO Device Selector. Start quietly. Pick Dynamic,
+let the scan finish, then choose Gentle (92 Hz) and Apply mix.
+Punch (78 Hz) is the default for a fresh earphone scan. It can be louder.
+Lower playback volume before switching, then use Apply mix again. Toggle Virtual
+Stereo and Apply mix again for a comparison at the same volume.
+
+DYNAMIC
+After upgrading, scan again and apply the new result. Loading a saved
+mix recalls its saved settings. On laptop speakers, leave Virtual Stereo
+off before scanning. For headphones, earbuds or an IEM, check for 78 or 92 Hz
+after scanning. If the device has a generic name and shows 165 Hz,
+enable Virtual Stereo to switch to the earphone processor.
+Start a representative scene, song or game. Press Dynamic. Each click
+starts a new 60-second analysis on the selected playback device. It includes
+all apps playing through that device. Cancel or restart at any time.
+Use normal shared playback. A muted, exclusive or protected stream may
+provide no usable audio. With less than five seconds of audible frames,
+no mix is created. Check the output and retry. If you disconnect the output,
+refresh the list before starting a new scan.
+
+Review your settings, then press Apply mix. The last successful suggestion
+is kept separately for each output under %APPDATA%/Thunder/Dynamic.
+Only EQ values, processing choices, category and active seconds are saved.
+No microphone or audio file is used for this scan. Settings > Load last
+Dynamic mix recalls the result. Personalize > Save as keeps extra copies.
+The category is a signal estimate. A centered instrument may look like speech.
+
+After Apply mix, Dynamic continues to adjust gain and bass during playback
+through Equalizer APO. Quiet passages get extra gain when there is room.
+The limiter responds to sudden peaks. If the bass sounds rough or the
+speaker buzzes, lower your playback volume. Do not stack extra boosts.
+Dynamic measures the digital signal and cannot detect speaker vibration,
+amplifier clipping, or listening loudness. It leaves Windows volume alone.
+
+FIXED PROFILES
+Game, Movie, Music and Voice each include their own settings. Choose one
+and Apply mix. Auto adapts continuously during playback without a scan.
+Personalize opens the editable EQ graph and sliders. Settings > Classic
+Dynamic and Detailed speaker mix keep the two earlier speaker options.
+Existing saved profiles stay unchanged until replaced by Apply mix.
+
+HEADPHONES
+Select the correct output, choose IEM for the in-ear profile, then Apply mix.
+Virtual Stereo is also available with other profiles. Switch it on or off,
+then Apply mix. It defaults on for recognized fresh headphone outputs and
+when selecting IEM. Compare on stereo playback without other virtualizers.
+The last applied setting is part of each device mix. Settings > IEM EQ and
+playback check includes a temporary -6 dB test. Reapply a preset afterward.
+
+COMPARE WITHOUT CHANGING WINDOWS AUDIO
+Drop a PCM WAV onto ThunderRender.exe and choose a number. It uses the
+same Thunder 2.4 core, without setup or administrator access. A new 24-bit
+stereo WAV appears beside the original. Latency is trimmed. It excludes Virtual Stereo and the 2.4 Dynamic mode. It does not
+include your extra workspace trims or Equalizer APO filters.
+Example command: ThunderRender.exe "my file.wav" movie
+Modes: game, movie, music, voice, auto, iem
+Inputs: standard RIFF PCM, signed 16/24/32-bit, mono/stereo, 8-384 kHz.
+No MP3, float, extensible WAV or RF64 decoding. Existing files stay intact.
+Disable other effects for comparisons to avoid processing the result twice.
+
+ROLLBACK
+Use the round power button to remove Thunder's saved mix from the selected
+output. A timestamped config.txt.wave-*.bak is created before config edits.
+To downgrade, remove all Thunder mixes in this build before opening an older app.
+Deleting this folder does not uninstall system plug-ins or Equalizer APO.
+
+This unsigned build was cross-compiled and tested with synthetic signals.
+Live Windows playback, UI behavior and hardware compatibility remain unverified.
+Read ENGINE.txt, README.md, and Tests before publishing. Equalizer APO x64 1.4.2
+is NOT bundled in this release; it is downloaded from official SourceForge
+(https://sourceforge.net/projects/equalizerapo/) only if missing.

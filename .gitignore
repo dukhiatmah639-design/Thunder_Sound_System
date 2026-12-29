@@ -1,0 +1,9 @@
+# Build outputs (published in GitHub Releases)
+Thunder.exe
+ThunderRender.exe
+*.pdb
+*.lib
+*.o
+*.tmp
+*.bak
+__pycache__/

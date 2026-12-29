@@ -1,0 +1,69 @@
+THUNDER 2.4 | Signal processing
+Source/Fixed.xml contains selected controls and raw 20-band targets from
+the supplied 3.3.0 internal-speaker settings. Source/dsp/tuning.py builds
+the matching control table. The source graphic EQ is disabled. The source
+IEQ target codes are not dB. Thunder uses differences from the mean of
+three targets, scaled by 1/20 and capped at +/-3 dB. A bank of high shelves
+at geometric midpoints approximates the Balanced curve in Music and Auto.
+The other fixed modes use the source enable flags. Dialogue, leveler and
+width settings are mapped to bounded Thunder controls. The original decoder,
+height renderer and proprietary adaptive algorithm are not present.
+
+Game: shooter settings, adaptive leveling, extra stereo separation.
+Movie: dialogue 12, leveler 7, stereo enabled and width adapted from 96.
+Music: Balanced amount 10, leveling 4, no extra width.
+Voice: dialogue 16, leveling off, narrower center focus.
+Auto: source Dynamic parameters with continuously varying speech and width.
+IEM: stronger low bass, vocal presence and upward leveling.
+Game, Movie, Auto and IEM include a bass harmonics stage.
+The IEM button is a fixed preset. Punch and Gentle belong to Dynamic.
+Dynamic: the Windows app uses output-only loopback for 60 seconds,
+measuring spectral energy, stereo difference and peak-to-RMS in 100 ms
+windows. All audible windows contribute. The result combines five bounded
+trims, headroom and a compatible base processor. It is specific to the
+sample and device, not a hearing test. It does not modify system volume.
+
+Virtual Stereo is a separate stereo headphone processor before the main
+processor. It uses a filtered opposite-ear path delayed about 0.33 ms and
+four reflections at 5.1, 8.7, 13.2 and 17.6 ms. It does not decode discrete 7.1
+or height channels. It cannot create directional detail from mono.
+
+2.4 CHANGES FROM ANTIGRAVITY
+Each input frame now contributes to the scan at the endpoint rate,
+including 96, 192 and 384 kHz. This avoids aliasing from skipping frames
+at some extra CPU cost during the one-minute scan. Virtual Stereo uses
+a stereo-linked soft knee above 0.90, approaching 0.985 with an 85 ms
+release time constant. The processor adds no lookahead to the virtual
+stage. Extreme inputs can still sound compressed.
+
+DYNAMIC 2.4
+After the scan, Dynamic puts a stereo processor after the Thunder EQ and
+optional Virtual Stereo. It measures slow and fast mean-square levels,
+peak headroom and bass load every few milliseconds. Gain increases slowly
+and recedes quickly. The gate reduces the boost near silence.
+Speaker mode has up to 2.65x gain before limiting, a 75 Hz high-pass
+and a variable 165 Hz bell that backs off with heavy bass. Earphone mode
+uses a 22 Hz high-pass. Punch has a 78 Hz bell and up to 1.95x gain.
+Gentle retains the 2.3 processor with a 92 Hz bell and up to 1.18x gain.
+These are broadband gain bounds. Total change also depends on EQ, bass,
+input and any other processing. Linked stereo limiting uses a 4x interpolated
+peak detector, about 3 ms plus 16 samples of lookahead and sample ceilings
+of 0.86 (speakers), 0.85 (Punch) and 0.75 (Gentle). This does not guarantee an analog peak limit.
+The test log uses mode 7 for speakers and 8 for earphones.
+
+FIXED PROFILES
+The stream is split into center and side components with a low-cut filter,
+then into four phase-aligned bands. Nominal splits are 170 Hz, 650 Hz and
+4.6 kHz, with the top split capped at 40% of the sample rate.
+Band energy, center balance, transient and slow envelopes feed smoothed gain
+controls. Width varies with frequency. Bass is not widened. Limiting uses
+one shared gain for the stereo pair. The sample ceiling is 0.88, or 0.86 for
+IEM, at this stage only. It is not a true-peak, hearing or hardware safeguard.
+Other effects may change level. No microphone, network or audio storage is
+used by the processor. The optional setup may download an installer.
+
+All except Game buffer about 1 ms for sample limiting, in addition to host
+and device latency. This is two-channel processing, without discrete height
+or object decoding. Classic Dynamic retains the earlier full leveler.
+
+The interface indicates saved settings, not proof of live processing.

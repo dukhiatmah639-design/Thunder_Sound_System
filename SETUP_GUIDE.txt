@@ -1,0 +1,99 @@
+THUNDER 2.4 - SETUP & DEVICE GUIDE
+==================================
+
+QUICK START (First Time Setup)
+------------------------------
+1. Extract the entire zip into a new folder (do NOT run from inside the zip).
+2. Close any older Thunder build, then open Thunder.exe.
+3. If Equalizer APO is missing, allow the automatic setup/repair prompt.
+   Keep the default install folder and check your playback device in the
+   Equalizer APO Device Selector. Restart Windows if prompted.
+4. Set the SAME playback output in BOTH Windows Sound settings and Thunder.
+   If needed: Settings (...) > Device Selector > check only your device.
+5. Disable other spatial sound or EQ effects (Windows Sonic, FxSound,
+   Realtek/Nahimic EQ, etc.) so audio is not processed twice.
+6. ALWAYS start at low volume before pressing "Apply mix".
+7. Opening Thunder alone does not change audio. Changes apply only when
+   you click "Apply mix".
+
+------------------------------------------------------------
+RECOMMENDED SETTINGS BY DEVICE
+------------------------------------------------------------
+
+1. IEM (In-Ear Monitors / Wired IEMs / USB DAC)
+   - Fixed Mode:        IEM tab
+   - Virtual Stereo:    ON (try OFF for pure studio music)
+   - Dynamic Mode:      Instant live adaptation (NO 60-second wait!) ->
+                        choose "Punch" (stronger bass/loudness) or "Gentle"
+                        (relaxed/neutral), then click Apply mix.
+   - Gaming Tip:        Game tab + Virtual Stereo ON for footsteps
+   - Note:              Start at low volume. IEM mode adds sub-bass punch,
+                        cleaner low-mids, vocal clarity, and airy treble.
+
+2. EARBUDS (TWS / Bluetooth Earbuds)
+   - Fixed Mode:        IEM or Music tab
+   - Virtual Stereo:    ON for movies/games, OFF if vocals sound wide
+   - Dynamic Mode:      Instant live adaptation -> "Punch" for bass/movies,
+                        "Gentle" for long music sessions
+   - Tip:               If Bluetooth earbuds show two outputs (Stereo vs
+                        Hands-Free), ALWAYS select Stereo / Headphones.
+
+3. EARPHONES (Wired 3.5mm Earphones / Neckbands)
+   - Fixed Mode:        IEM tab (or Movie for louder dialogue)
+   - Virtual Stereo:    ON
+   - Dynamic Mode:      Instant live adaptation -> "Punch" (extra bass)
+   - Tip:               If audio feels too bright or loud, lower Windows
+                        volume or switch Dynamic to "Gentle".
+
+4. SOUNDBAR (TV / Desktop Soundbar via HDMI, Optical, AUX, or Bluetooth)
+   - Fixed Mode:        Movie (cinema/dialogue) or Auto (mixed content)
+   - Virtual Stereo:    OFF (soundbars already have wide spacing/processing)
+   - Dynamic Mode:      Instant live adaptation (Speaker Dynamic mode)
+   - Music Tip:         Music tab (Balanced EQ + gentle leveling)
+   - Tip:               Disable built-in "Surround / Night Mode" on the
+                        soundbar if sound gets too compressed or boomy.
+
+5. SPEAKERS (Laptop Built-in / Desktop 2.0 or 2.1 Speakers)
+   - Fixed Mode:        Auto (all-round) or Movie (dialogue + loudness)
+   - Virtual Stereo:    OFF (recommended for speakers)
+   - Dynamic Mode:      Instant live adaptation (Speaker Dynamic mode)
+   - Voice / Calls:     Voice tab (cuts rumble, focuses center speech)
+   - Music Tip:         Music tab (Balanced EQ)
+   - Optional:          Settings > Detailed speaker mix for extra crispness.
+
+------------------------------------------------------------
+PERSONALIZE (Custom EQ)
+------------------------------------------------------------
+- Click the "Personalize" tab to drag the EQ graph or sliders manually.
+- Use Settings > Save preset / Load preset to keep your own profiles.
+- Always click "Apply mix" after changing settings.
+
+------------------------------------------------------------
+HOW TO TURN OFF / RESET
+------------------------------------------------------------
+- Click the round Power button (top-left) to remove Thunder's mix from the
+  selected playback device.
+- A backup (config.txt.wave-*.bak) is automatically saved before edits
+  (latest 10 backups are kept).
+
+------------------------------------------------------------
+TROUBLESHOOTING
+------------------------------------------------------------
+- No difference in sound?
+  * Verify Windows and Thunder have the EXACT same playback device selected.
+  * Open Settings > Device Selector and confirm that device is checked.
+  * Restart the audio app or browser after applying a mix.
+- Device not showing up?
+  * Plug it in, make sure it is enabled in Windows Sound settings, then click
+    "Refresh".
+- Audio sounds distorted or too loud?
+  * Turn Windows volume down, disable other EQ/spatial apps, or switch
+    Dynamic from "Punch" to "Gentle".
+- Safe offline WAV test (no Windows audio changes):
+  * Drag & drop any 16/24/32-bit PCM .wav file onto ThunderRender.exe and
+    choose a mode (1-6). A new .Thunder-<mode>.wav file is created beside it.
+
+------------------------------------------------------------
+NOTE: This app is currently unsigned. Windows SmartScreen may show an
+"Unknown publisher" prompt on first launch. See SECURITY_SCAN_REPORT.txt
+and SHA256SUMS.txt inside this folder for scan and integrity details.
