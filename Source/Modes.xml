@@ -1,0 +1,7 @@
+<ThunderModes>
+  <mode name="game_shooter" dialog-enhancer-enable="0" dialog-enhancer-amount="7" ieq-enable="0" ieq-amount="10" volume-leveler-enable="1" volume-leveler-amount="0" surround-decoder-enable="1" surround-boost="0" output-mode-partial-height-virtualizer-enable="0" />
+  <mode name="movie" dialog-enhancer-enable="1" dialog-enhancer-amount="12" ieq-enable="0" ieq-amount="10" volume-leveler-enable="1" volume-leveler-amount="7" surround-decoder-enable="1" surround-boost="96" output-mode-partial-height-virtualizer-enable="1" />
+  <mode name="music" dialog-enhancer-enable="0" dialog-enhancer-amount="7" ieq-enable="1" ieq-amount="10" volume-leveler-enable="1" volume-leveler-amount="4" surround-decoder-enable="0" surround-boost="0" output-mode-partial-height-virtualizer-enable="0" />
+  <mode name="voice" dialog-enhancer-enable="1" dialog-enhancer-amount="16" ieq-enable="0" ieq-amount="10" volume-leveler-enable="0" volume-leveler-amount="0" surround-decoder-enable="0" surround-boost="0" output-mode-partial-height-virtualizer-enable="0" />
+  <mode name="dynamic" dialog-enhancer-enable="1" dialog-enhancer-amount="12" ieq-enable="1" ieq-amount="10" volume-leveler-enable="1" volume-leveler-amount="7" surround-decoder-enable="1" surround-boost="96" output-mode-partial-height-virtualizer-enable="1" />
+</ThunderModes>
