@@ -7,7 +7,72 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 )
+
+var preampWarn string
+
+func refreshPreampStatus() {
+	preampWarn = ""
+	raw, e := os.ReadFile(config)
+	if e != nil {
+		return
+	}
+	hits, err := findNegativePreamps(raw)
+	if err == nil && len(hits) > 0 {
+		preampWarn = hits[0]
+	}
+}
+func fixPreampNow() bool {
+	orig, e := os.ReadFile(config)
+	if e != nil {
+		u("MessageBoxW", h, str("Could not read config.txt: "+e.Error()), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	updated, changed, err := neutralizeNegativePreamps(orig)
+	if err != nil {
+		u("MessageBoxW", h, str(err.Error()), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	if changed == 0 {
+		preampWarn = ""
+		status = "No negative preamp found in config.txt."
+		return false
+	}
+	temp, e := os.CreateTemp(filepath.Dir(config), "Wave-*.tmp")
+	if e != nil {
+		u("MessageBoxW", h, str("Cannot write config.txt. Close Thunder and use Run as administrator.\n\n"+e.Error()), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	defer os.Remove(temp.Name())
+	if _, e = temp.Write(updated); e != nil {
+		temp.Close()
+		u("MessageBoxW", h, str(e.Error()), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	if e = temp.Close(); e != nil {
+		u("MessageBoxW", h, str(e.Error()), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	backup := config + ".wave-" + time.Now().Format("20060102-150405.000000") + ".bak"
+	if e = os.WriteFile(backup, orig, 0600); e != nil {
+		u("MessageBoxW", h, str("Backup failed. No changes made.\n\n"+e.Error()), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	pruneBackups(config, 10)
+	now, e := os.ReadFile(config)
+	if e != nil || !bytes.Equal(now, orig) {
+		u("MessageBoxW", h, str("config.txt changed while saving. Try again."), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	if e = os.Rename(temp.Name(), config); e != nil {
+		u("MessageBoxW", h, str(e.Error()), str("Thunder | Preamp Fix"), 48)
+		return false
+	}
+	refreshPreampStatus()
+	status = fmt.Sprintf("Fixed %d negative preamp line(s) to 0 dB (backup saved). Volume restored!", changed)
+	return true
+}
 
 //go:embed dsp/*.dll
 var modules embed.FS
@@ -48,18 +113,26 @@ func installLevel(index int) error {
 }
 func checkPreamp() {
 	raw, e := os.ReadFile(config)
-	msg := "Could not read the Equalizer APO configuration."
-	if e == nil {
-		_, tail, err := parseDevices(raw)
-		if err != nil {
-			msg = err.Error()
-		} else {
-			hits := negative.FindAllString(string(tail), 5)
-			msg = "No explicit negative preamp found outside Wave in config.txt. Includes and other effects are not checked."
-			if len(hits) > 0 {
-				msg = "Other preamps in config.txt may reduce volume:\n\n" + strings.Join(hits, "\n") + "\n\nCheck their device scope in Configuration Editor. Wave leaves these untouched. A negative preamp may be necessary for EQ headroom."
-			}
-		}
+	if e != nil {
+		u("MessageBoxW", h, str("Could not read the Equalizer APO configuration."), str("Thunder | Volume check"), 64)
+		return
 	}
-	u("MessageBoxW", h, str(msg), str("Other playback gain settings"), 64)
+	hits, err := findNegativePreamps(raw)
+	if err != nil {
+		u("MessageBoxW", h, str(err.Error()), str("Thunder | Volume check"), 48)
+		return
+	}
+	if len(hits) == 0 {
+		preampWarn = ""
+		u("MessageBoxW", h, str("No negative preamp found outside Thunder in config.txt.\n\nNote: If your laptop still sounds quieter after installing Equalizer APO, open Device Selector and try changing the install mode (SFX/EFX) or check OEM enhancements."), str("Thunder | Volume check"), 64)
+		return
+	}
+	shown := hits
+	if len(shown) > 5 {
+		shown = shown[:5]
+	}
+	prompt := "Equalizer APO is reducing your system volume with:\n\n" + strings.Join(shown, "\n") + "\n\nChange to 0 dB now? (A backup of config.txt will be saved first.)\n\nThunder already includes its own peak limiters."
+	if u("MessageBoxW", h, str(prompt), str("Thunder | Restore full volume?"), 0x24) == 6 {
+		fixPreampNow()
+	}
 }

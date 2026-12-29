@@ -62,7 +62,7 @@ func header() {
 	rounded(x+21, y+11, 2, 11, 2, c)
 	click(x-4, y-4, 52, 52, openPower)
 	label(x+58, y+2, 340, 26, 400, titleCol, "Thunder Audio", false)
-	label(x+238, y+12, 98, 12, 600, badgeCol, "2.4", false)
+	label(x+238, y+12, 98, 12, 600, badgeCol, "2.5", false)
 	right := 880 + marginX - 15
 	device := "No output"
 	if len(outputs) > 0 {

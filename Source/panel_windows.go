@@ -30,6 +30,7 @@ func choices(captions []string, checked int) int {
 }
 func loadDevice() {
 	stopDynamic()
+	refreshPreampStatus()
 	description = ""
 	draft = false
 	studio = false

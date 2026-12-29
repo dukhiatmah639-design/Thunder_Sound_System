@@ -70,25 +70,25 @@ func openSetupGuide() {
 	u("MessageBoxW", h, str("THUNDER 2.4 | QUICK SETUP GUIDE\n\n1. Select the same playback device in Windows and Thunder.\n2. Settings > Device Selector: check only your output.\n3. Disable Windows Sonic or other spatial sound / EQ apps.\n4. Start at low volume before pressing Apply mix.\n\nDEVICE SETTINGS:\n- IEM: IEM tab + Virtual Stereo ON (Dynamic: Punch/Gentle)\n- Earbuds: IEM or Music + Virtual Stereo ON (use Stereo, not Hands-Free)\n- Earphones: IEM tab + Virtual Stereo ON\n- Soundbar: Movie or Auto + Virtual Stereo OFF\n- Speakers: Auto or Movie + Virtual Stereo OFF\n\nPlace SETUP_GUIDE.txt beside Thunder.exe for the full guide."), str("Thunder | Setup Guide"), 64)
 }
 func setupMenu() {
-	switch choices([]string{"Setup Guide (IEM / Earbuds / Soundbar / Speakers)", "Device Selector", "Windows output", "Refresh", "Save preset", "Load preset", "Check components", "Setup report", "Check preamps", "Download Equalizer APO", "Optional: 60s EQ scan", "Load last Dynamic scan", "Classic Dynamic", "IEM EQ and playback check", "Detailed speaker mix"}, -1) {
+	switch choices([]string{"Setup Guide (IEM / Earbuds / Soundbar / Speakers)", "Fix negative preamp (restore volume)", "Device Selector", "Windows output", "Refresh", "Save preset", "Load preset", "Check components", "Setup report", "Download Equalizer APO", "Optional: 60s EQ scan", "Load last Dynamic scan", "Classic Dynamic", "IEM EQ and playback check", "Detailed speaker mix"}, -1) {
 	case 0:
 		openSetupGuide()
 	case 1:
-		openSelector()
-	case 2:
-		open("ms-settings:sound")
-	case 3:
-		refresh()
-	case 4:
-		slot(true)
-	case 5:
-		slot(false)
-	case 6:
-		startAuto()
-	case 7:
-		showSetup()
-	case 8:
 		checkPreamp()
+	case 2:
+		openSelector()
+	case 3:
+		open("ms-settings:sound")
+	case 4:
+		refresh()
+	case 5:
+		slot(true)
+	case 6:
+		slot(false)
+	case 7:
+		startAuto()
+	case 8:
+		showSetup()
 	case 9:
 		getEQ()
 	case 10:
@@ -173,7 +173,12 @@ func paint() {
 		title = "Personal Workspace"
 	}
 	label(42, 451, 512, 21, 400, white, title, false)
-	label(42, 486, 534, 14, 400, muted, status, false)
+	if preampWarn != "" {
+		label(42, 486, 534, 14, 600, mint, "⚠ "+preampWarn+" in config.txt is lowering volume  ·  Click to fix", false)
+		click(40, 482, 536, 26, checkPreamp)
+	} else {
+		label(42, 486, 534, 14, 400, muted, status, false)
+	}
 	control(581, 475, 112, "Refresh", false, refresh)
 	action := "Apply mix"
 	if !ready {
